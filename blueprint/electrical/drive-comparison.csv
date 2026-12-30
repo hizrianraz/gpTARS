@@ -1,0 +1,6 @@
+model,bus,nominal_V,catalog_stall_Nm,catalog_stall_A,no_load_rpm,mass_g,W_mm,H_mm,D_mm,screen_role,stall_screen_W_per_axis,stall_screen_W_four,stall_screen_A_four,mass_g_four,best_original_reserve_mm
+XM430-W210-T,TTL,12,3,2.3,77,82,28.5,46.5,34,guarded comparator only,27.6,110.4,9.2,328,-7.985
+XM430-W350-T,TTL,12,4.1,2.3,46,82,28.5,46.5,34,slower bench alternative,27.6,110.4,9.2,328,-7.985
+XC330-T288-T,TTL,11.1,0.92,0.8,65,23,20,34,26,compact packaging study,8.88,35.52,3.2,92,0.515
+XC330-M288-T,TTL,5,0.93,1.8,81,23,20,34,26,alternate rail study,9.0,36.0,7.2,92,0.515
+XL330-M288-T,TTL,5,0.52,1.47,103,18,20,34,26,exclude at nominal voltage,7.35,29.4,5.88,72,0.515

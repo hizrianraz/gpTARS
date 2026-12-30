@@ -1,0 +1,48 @@
+id,stage,item,qty,unit,order_state,c03_groups,outstanding_evidence
+V01,Voice,Raspberry Pi 5 with 16 GB,1,board,HOLD,P39,"Board revision, available ports, sustained compute and thermal tests"
+V02,Voice,Pi 5 Active Cooler,1,unit,HOLD,P41,"Heatsink contact with P39, intake and discharge space"
+V03,Voice,Official Pi 27 W USB-C supply,1,unit,HOLD,P49,External supply replaces internal PD concept. Verify power profile and cable
+V04,Voice,128 GB A2 microSD,1,card,HOLD,P40,"Endurance, recovery image and access"
+V05,Voice,reSpeaker XVF3800 four-microphone array,1,board,HOLD,P54,44 mm microphone pitch does not establish PCB or connector fit
+V06,Voice,4 ohm 5 W mono speaker,1,unit,HOLD,P55,"Check amplifier, baffle, distortion and overlap with P06"
+V07,Voice,Physical microphone disconnect and state readback,1,set,HOLD,P56,"Independent mute and unknown-state behavior, routing beside P60"
+V08,Voice,USB audio and speaker leads,1,set,HOLD,P59,Bench leads only. Replace with C17 for installation
+V09,Voice,Bench supports and vibration isolation,1,set,HOLD,external,Separate cooling vibration from acoustic test path
+R01,Rig,XM430-W210-T comparison actuator,1,unit,HOLD,P19 P21 P27 P29,One supported axis only. Chassis selection remains open
+R02,Rig,Raspberry Pi Pico 2 RP2350,1,board,HOLD,P43,"3.3 V interface, watchdog and power sequence"
+R03,Rig,LSM6DSOX breakout,1,board,HOLD,P44,"Address, orientation, alignment, bus timing and vibration"
+R04,Rig,INA260 current monitor,1,board,HOLD,P50,"Range, conversion delay and signed readings. Independent transient capture still needed"
+R05,Rig,Controller carrier and TTL half-duplex transceiver,1,set,DESIGN,P42 P45,Replace buffer placeholder. Confirm receive bias and safe unpowered interface
+R06,Rig,Independent supervisor and monitored motion permission,1,set,DESIGN,P46,"Fault latch, restart interlock, lost heartbeat and stuck signal tests"
+R07,Rig,Protected external motor supply,1,unit,DESIGN,P48,Replaces 6 V regulator concept. Resolve supply return energy and interruption rating
+R08,Rig,Control supply and isolated status link,1,set,DESIGN,external,"Separate logic power, one-way isolation and power-off behavior"
+R09,Rig,Latching physical stop station,1,set,DESIGN,external,Independent stop path and reset behavior
+R10,Rig,"Arm, single-step, enable and reset station",1,set,DESIGN,external,"Distinct edge inputs, held enabling device and separate protective reset"
+R11,Rig,Monitored isolation and protection,1,set,DESIGN,P51 P57,"Final elements, fault interruption, transient management and rail monitoring"
+R12,Rig,Single-axis supported load fixture,1,set,DESIGN,external,Mechanical load case and capture after torque loss
+R13,Rig,Guard and independent restraint,1,set,DESIGN,external,"Access, restraint rating, fault response and travel"
+R14,Rig,Time-aligned measurement and logging equipment,1,set,DESIGN,external,"Calibrated load, current, voltage, position, thermal and stop records"
+R15,Rig,Temporary harness and connectors,1,set,DESIGN,external,"Mating parts, retention, polarity, strain relief and isolation"
+C01,Chassis,Waveshare 5 inch DSI LCD (C),1,panel,HOLD,P35,"Orientation, bezel, cable and rail P10"
+C02,Chassis,"Screen mount, bezel and DSI connection",1,set,DESIGN,P07 P35 P37,One DSI path shared with C17. Resolve glass and cover
+C03,Chassis,Additional lift and swing actuators,3,units,HOLD,P19 P21 P27 P29,Only if R01 becomes one of four accepted drives. Otherwise reselect all four
+C04,Chassis,Swing bearing assemblies,2,sets,DESIGN,P20 P28,"Bearing fit, preload, load path and retention"
+C05,Chassis,Lift channels and guides,2,sets,DESIGN,P22 P30,Measured end clearances and alignment
+C06,Chassis,Sliding shaft assemblies,2,sets,DESIGN,P23 P31,Stroke and wear after finishing
+C07,Chassis,"Cranks, pusher links and pivots",2,sets,DESIGN,P24 P25 P32 P33,Swept geometry and horn alignment
+C08,Chassis,Drive mounts and coupling kits,4,sets,DESIGN,P19 P21 P27 P29,"Cradle depth, mounting pattern and plug access"
+C09,Chassis,Pod frames and side rails,3,sets,DESIGN,P03 P04 P09 P10 P15 P16,"Display, guide and connector interfaces"
+C10,Chassis,Translucent white covers,3,sets,DESIGN,P01 P02 P07 P08 P13 P14,Front and rear per pod. Validate optics and finish
+C11,Chassis,Blue marks and surface finish,1,lot,DESIGN,P61 P63 P65,Color sample and registration
+C12,Chassis,Fixed soles and backing,3,sets,DESIGN,P05 P11 P17,"Contact patch, adhesion, thickness and flatness"
+C13,Chassis,Contact sensor assemblies,3,sets,DESIGN,P06 P12 P18,Individual conditioning and travel without preloading soles
+C14,Chassis,Registration and gasket assemblies,3,sets,DESIGN,P61 P62 P63 P64 P65 P66,Stack height and access
+C15,Chassis,Compute and audio carriers,1,set,DESIGN,P38 P54 P55,"Thermal path, vibration and speaker clearance"
+C16,Chassis,Control mounts and power tray,1,set,DESIGN,P42 P47,Control isolation and connector service
+C17,Chassis,"Installed wiring, ribbons and tether",1,set,DESIGN,P26 P34 P37 P58 P59,DSI counted with C02. CSI only with A01. Measure carried tether mass
+C18,Chassis,"Fasteners, inserts and supports",1,lot,DESIGN,shared,Complete cut list and retention review
+C19,Chassis,External walking restraint,1,set,DESIGN,external,"Limits for total mass, travel and capture"
+A01,Full concept,OV5647 camera and manual shutter concept,1,assembly,HOLD,P36,"P07 cover interface, sightline, CSI route, shutter position and privacy controls"
+A02,Full concept,Three-cell pack envelope,1,envelope,EXCLUDED,P52,Concept geometry only. P18 and P53 overlaps. No pack specification
+A03,Full concept,Pack management envelope,1,envelope,EXCLUDED,P53,Concept geometry only. Overlap with P52. No protection design
+A04,Full concept,Pack loom envelope,1,envelope,EXCLUDED,P60,Concept geometry only. P27 and P56 routing and P53 termination unresolved

@@ -1,0 +1,11 @@
+id,stage,test,required_outcome,status
+E-T01,passive,Fixture audit,No drive attached or external powered mechanism and mechanically supported,OPEN
+E-T02,inhibited,Continuity polarity insulation and mirrored contact audit,No unintended conductive connection across status isolation or backfeed through unpowered bus,OPEN
+E-T03,inhibited,MCU resets missing supervisor stale sequence static kick held-at-boot,Independent permission absent and no autonomous restart,OPEN
+E-T04,inhibited,Emergency stop guard open enabling-device release reset power recovery,Inhibit confirmed at output with MCU and Pi disconnected or failed and no reset-to-start path,OPEN
+E-T05,inhibited,Simulated final-element disagreement stale current IMU failure stuck bus,No re-arm and diagnostic latch until inspected and reset,OPEN
+E-T06,inhibited,Pi unpowered operating rebooting and attempting output,No change in permit motion or command source from Pi and stale display indicates unknown,OPEN
+E-T07,inhibited,Check supply and timing on appropriate nonmoving test loads,Supply sag return current trip times heating and measurement uncertainty consistent with signed limits,OPEN
+E-T08,guarded,Single-axis envelope and drive identification,Actual model firmware configuration serial and limits recorded no startup motion verified,OPEN
+E-T09,guarded,Supported load and independent stop under supervised adverse conditions,Measured time to zero movement and travel within signed limits without falling rebound or bus overvoltage,OPEN
+E-T10,restrained,Recheck final harness all axes instrumented electronics cooling and tether,Total mass balance timing and worst loaded rail margins verified before any free-standing claim,OPEN

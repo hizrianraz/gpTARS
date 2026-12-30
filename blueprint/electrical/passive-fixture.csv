@@ -1,0 +1,26 @@
+id,group,candidate,qty,unit,order_state,review
+F01,Axis,SKF 608-2Z,2,pc,HOLD,One locator and one floating outer ring. Match both actual IDs to a single pin and measure end play.
+F02,Axis,KSC0812-SL collar,2,pc,HOLD,Separate collar gap from locator clearance. Verify bore and tool access.
+F03a,Axis,Ø8 pin stock,1,blank,HOLD,Select one 8 mm blank. Verify grade and straightness before finishing.
+F03b,Axis,J08 finish,1,job,HOLD,100 mm final length. Select diameter 7.990 to 7.998 mm. Include grade and measured straightness.
+F04,Axis,J03 sleeve,1,pc,HOLD,Ø28.48 ±0.03 x 9 mm. Check bore and runout.
+F05,Axis,B01 through B03,1,set,HOLD,Machine aligned cheeks in one setup. State squareness and centre distances.
+F06a,Stand,Base and column,1,set,HOLD,200 mm base plus anchor feet A01 and A02. Review bench attachment and support.
+F06b,Stand,Guide and block,1,set,HOLD,MGNR12R moving length study uses 100 mm rail and ONE MGN12H block. Verify end margins and preload.
+F06c,Stand,H01 through H06,1,set,HOLD,Rated independent holder proposal and documentation. The displayed geometry is conceptual.
+F06d,Stand,Guard and access,1,set,HOLD,G01 through G05. Include access review and retaining details.
+F06e,Stand,Stops and guided yoke,1,set,HOLD,Include B04 B05 C07–09 C12–15 and C17. Verify stop stiffness and tool paths.
+F06f,Stand,Neutral datum C16,1,pc,HOLD,86 × 90 × 18 mm. Verify flatness and insertion.
+F07,Axis,Four matched spacers,1,set,HOLD,B08 B09 B09b B10 at nominal 5.58 / 13 / 5.38 / 8 mm. Select actual lengths using measured stack.
+F08,Axis,Four outer lips,1,set,HOLD,B11 B12 B11b B12b. Include removable locks and shield clearance review.
+F09a,Comparison,B control,1,pair,HOLD,Retain the B control geometry. 29.50 × 37.10 mm slot and Ø29.50 mm bore. Check paired widths.
+F09b,Comparison,D trial,1,pair,HOLD,J01 slot 30 × 38 and J02 Ø30. Full width 84 vs 48 mm respectively.
+F09c,Comparison,D housing and ties,1,set,HOLD,J04 J04b J05 B13 B13b B14. Include precision finishing or separate inserts. Match seats to actual outer rings.
+F10,Comparison,Fixed TPU pad J06,1,pc,HOLD,64.1 × 64.9 mm. 3.55 mm includes bond. Provide hardness and flatness.
+F11,Comparison,Pad bond,1,job,HOLD,Document pad material and total bond thickness. Count bonding once.
+F12a,Finish,Translucent white PETG,1,set,HOLD,Three 50 × 50 mm swatches at 1.5 / 2 / 2.5 mm. Cobalt mark. Separate from fixture.
+F12b,Finish,Frosted clear resin,1,set,HOLD,Same swatches and postprocess. Compare haze and warp. No complete shell.
+F13,Comparison,Bearing seat coupons,1,lot,HOLD,Include both matched seats and documented post-finishing. Report before and after dimensions.
+F14,Stand,Fasteners and shims,1,set,HOLD,Include retention hardware and bench anchors. Count shared items once.
+F15,Inspection,Independent metrology,1,job,HOLD,Traceable bore and pin sizes plus alignment reversal corner map and uncertainty. Caliper alone insufficient.
+F15b,Inspection,Mechanical design review,1,job,HOLD,"Review access, short stroke, load capture, tool paths, anchors and guard."

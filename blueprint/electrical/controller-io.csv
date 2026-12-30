@@ -1,0 +1,27 @@
+signal,pico_gpio,pico_pin,direction_relative_to_pico,endpoint_or_domain,proposed_function,open_verification
+DXL_TX,GP0,1,out,UART0 to level adapter,TX to TTL half duplex,Power-off high impedance and collision tests
+DXL_RX,GP1,2,in,level adapter to UART0,3.3 V RX only,Verify every board mode including startup
+DXL_DIR,GP2,4,out,level adapter,drive direction,External bias to receive or disabled
+SUPERVISOR,GP3,5,in,independent supervisor,sequence checked heartbeat via PIO or separate framed receiver,No AI source and stale if age >=150 ms
+STATUS_TX,GP4,6,out,UART1 through ISO7710 to Pi GPIO15 pin 10,one-way 115200 8N1 status,Verify isolated grounds and Pi UART mapping
+UNCONNECTED_RX,GP5,7,unused,open,no physical return,Review USB SWD and spare traces
+SENSOR_SDA,GP6,9,bidirectional,I2C1 data,LSM6DSOX and INA260,3.3 V pull-ups and selected board addresses
+SENSOR_SCL,GP7,10,bidirectional,I2C1 clock,short local sensor bus,Bound stretch time and bus recovery
+CONTACT_L,GP8,11,in,conditioned left contact,plausibility and timing,Open short stuck detection capability pending
+CONTACT_C,GP9,12,in,conditioned centre contact,plausibility and timing,Open short stuck detection capability pending
+CONTACT_R,GP10,14,in,conditioned right contact,plausibility and timing,Open short stuck detection capability pending
+ARM_EDGE,GP11,15,in,dedicated physical operator input,deliberate edge,Startup and stuck suppression
+RESET_EDGE,GP12,16,in,physical reset auxiliary,logic reset to OFF only,Separate safety reset function
+GUARD_OK,GP13,17,in,guard chain isolated auxiliary,diagnostic only,Guard acts independently of MCU
+STOP_CHAIN_OK,GP14,19,in,stop chain isolated auxiliary,diagnostic only,Stop acts independently of MCU
+WD_KICK,GP15,20,out,independent external supervisor,only after fresh valid loop,Static levels must inhibit
+PERMIT_REQUEST,GP16,21,out,independent external supervisor,request only and externally biased off,Cannot energize or override latch by itself
+FINAL_FEEDBACK,GP17,22,in,monitored final elements mirror,diagnostic only,Hardware monitor checks disagreement
+STEP_EDGE,GP18,24,in,dedicated operator button,request one step only,Reject held during arm
+HELD,GP19,25,in,enabling switch auxiliary,diagnostic mirror,Enabling device independently opens chain
+UPSTREAM_OK,GP20,26,in,source window comparator,source valid before requesting power,Do not confuse with downstream rail
+DRIVE_BUS_OK,GP21,27,in,load window comparator,after power-stage transition,Prove turn-on and discharge timers
+SUPERVISOR_OK,GP22,29,in,supervisor isolated auxiliary,independent status,Must not mask individual faults
+PICO_VSYS,,39,power,regulated control supply,5 V nominal proposal,Verify source isolation and no USB backfeed
+PICO_3V3,,36,power,local sensor logic only,check total current,No motor or USB loads
+PICO_GND,,38,reference,control return,local only,Use other local grounds as layout dictates

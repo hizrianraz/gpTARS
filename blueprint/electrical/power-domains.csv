@@ -1,0 +1,12 @@
+domain,stage,reference,source,load,interruption,open_issue
+Passive,Fixture,Unpowered,None,Mechanical gauge,Independent holding,Load capture and guard review
+V1,Voice,5.1 V 5 A profile,Dedicated V03,V01 V02 V04 V05,Independent of motion stop,Cooling and actual USB loads under concurrent inference
+V2,Voice,TBD,Compatible amplifier and audio interface,V05 V06 V07,Hardware microphone disconnect,Check speaker load and live mute state separately
+V3,Chassis,TBD,Panel-specific supply,C01 display and backlight,Stay live if healthy,"Panel power and cable direction, no assumed USB headroom"
+V4,Full concept,TBD,Camera interface under review,A01,Independent privacy control,Camera path and ribbon absent from voice baseline
+B1,Rig,TBD,Independent protected auxiliary supply,R06 R09 R10 R11,Remove motor permission on loss,"Supervisor, relay and monitor voltage selection"
+B2,Rig,5 V proposed,Regulated logic supply R08,R02 controller,Independent diagnostics if healthy,"VSYS startup, USB reverse feed and isolation"
+B3,Rig,3.3 V proposed,Controller logic budget,"R03 R04, status isolation and signal conditioning",Invalid observations inhibit requests,"Pull-ups, level limits, ADC and I2C behavior"
+M1,Rig,12 V comparison only,Protected external R07 supply,One R01 comparison drive,Independent monitored switching and capture,"Discharge, return power, fault and branch current"
+M4,Chassis,12 V hypothetical,Reassessed external motor bus,Four conditional drives,Independent monitored interruption and restraint,Four branch ratings and simultaneous reversal
+Pack,Full concept,Unspecified,Excluded,A02 A03 A04 envelopes,No active pack path,"No cell, charger, management or wiring design"

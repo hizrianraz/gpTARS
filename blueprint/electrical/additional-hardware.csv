@@ -1,0 +1,18 @@
+id,parent,function,allowance,unit,order_state,requirements
+X01,R05,TTL bus interface,1,channel,DESIGN,"3.3 V receive path, half duplex, direction bias, level conversion and unpowered high impedance"
+X02,R08,One-way UART isolation,1,channel,DESIGN,Non-F ISO7710 candidate with separately supplied sides. Confirm default high and no bypass
+X03,R06,Independent logic supervisor,1,function,DESIGN,"Sequence heartbeat, loop kick, request monitor and fault latch"
+X04,R11,Rail status comparators,2,observation points,DESIGN,Source and downstream bus windows measured separately with independent feedback
+X05,R11,Monitored final switching,TBD,elements,DESIGN,"DC interruption capability, welded contact detection and reset lockout"
+X06,R11,Distribution and protection,1 or 4,drive branches,DESIGN,"Coordinate branch protection, source limits, conductors, connectors, transient absorption and reverse energy"
+X07,R10,Dedicated local requests,3,edges,DESIGN,Arm and step separate from logic reset. Independent protective reset remains required
+X08,R10,Operator enabling device,1,function,DESIGN,Held state directly affects independent chain with diagnostic mirror
+X09,R13,Guard monitor and capture,1,system,DESIGN,"Independent access detection, anchoring and supported load"
+X10,C13,Contact conditioning,3,channels,DESIGN,"Independent channels, open circuit, short circuit and stuck state tests"
+X11,R14,Transient acquisition,1,system,DESIGN,"Time-aligned source and load current, voltage, position, trigger and independent motion observation"
+X12,R14,Controlled stationary test load,1,set,DESIGN,Representative no-motion test with reviewed energy limits
+X13,V06,Speaker output stage,TBD,channel,DESIGN,Confirm whether included in selected V05 board. Avoid duplicate amplification
+X14,V07,Physical microphone inhibit feedback,1,function,DESIGN,Verify disconnect indication independently of voice software
+X15,V09,Synchronized acoustic observation,1,system,DESIGN,Independent render and input timing reference for the isolated voice study
+X16,C17,Captive tether and connector retention,1,set,DESIGN,"Separation, bend radius, pullout, service loops and carried mass"
+X17,C17,CSI ribbon and shutter feature,1,path,HOLD,"Only with A01. Check routing, lens axis and display interference"

@@ -5,11 +5,19 @@
   </picture>
 </h1>
 
-A miniature walking robot project exploring fixed soles, local voice and independent motion control. This first release contains a reproducible physics experiment, a desktop model of the motion interlock and a one-turn voice client.
+A miniature walking robot project exploring fixed soles, local voice and independent motion control. The repository includes a reproducible physics experiment, a desktop model of the motion interlock and a one-turn voice client.
 
 ![Simulated forward and reverse travel over three two-second cycles](docs/trace.svg)
 
 **Current stage · simulation and software tests.** No physical walk has been verified. This repository contains no motor drivers, production firmware or fabrication-ready CAD. Do not send simulation traces to actuators.
+
+## MK1 engineering blueprint
+
+[**Open the 20-sheet PDF**](blueprint/drawings/gpTARS-MK1-C03-Blueprint.pdf) · [Design index and reproduction instructions](blueprint/README.md) · [Parts viewer](blueprint/drawings/gpTARS-Placement.html)
+
+The C03 design review maps all 66 component groups, including the camera below Console 03. It covers the [fixed-sole mechanism and passive gauge](blueprint/mechanical/README.md), [hardware and power interfaces](blueprint/electrical/README.md) and [local AI and control boundaries](blueprint/controls/README.md). Run `python3 -B blueprint/check.py` from a checkout to check the design records offline.
+
+**Fabrication remains on hold.** The battery layout has unresolved overlaps. All six long Glide trials exceeded the cumulative slip limit. The Glide study is separate from the original demonstration below.
 
 ## Run it locally
 

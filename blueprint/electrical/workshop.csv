@@ -1,0 +1,30 @@
+id,category,tool_or_material,qty,unit,order_state,limitations
+W01,Mechanical,Precision screwdriver kit,1,set,HOLD,Check driver bits against the actual fasteners
+W02,Mechanical,Metric hex drivers,1,set,HOLD,Check hex sizes and access
+W03,Mechanical,Digital caliper,1,pc,HOLD,General dimensional checks only
+W04,Mechanical,Digital scale,1,pc,HOLD,"Verify range and uncertainty, including fixture tare"
+W05,Mechanical,Soft-jaw mini vise,1,pc,HOLD,Use soft support and avoid loading precision faces
+W06,Mechanical,ESD tweezers,0,set,SHARED,Shared with precision kit if present
+W07,Mechanical,Needle-nose pliers,1,pc,HOLD,Confirm tip clearance
+W08,Mechanical,Flush cutters,1,pc,HOLD,Check wire material and rated gauge
+W09,Mechanical,Feeler gauges,1,set,HOLD,Check calibrated blade thickness
+W10,Mechanical,Dial indicator and stand,1,set,HOLD,Verify mounting rigidity and calibration
+W11,Electronics,Digital multimeter,1,pc,HOLD,"Confirm range, leads and protection for intended use"
+W12,Electronics,Automatic wire stripper,1,pc,HOLD,Match conductor and insulation
+W13,Electronics,Terminal crimper,1,pc,HOLD,Match terminal and die. Generic tooling is unverified
+W14,Electronics,Adjustable heat gun,1,pc,HOLD,Protect polymers from heat
+W15,Electronics,Filtered fume extractor,1,pc,HOLD,Verify extraction and filter suitability
+W16,Solder station,Soldering station,1,pc,HOLD,"Check tip, earthing and temperature control"
+W17,Motion,Adjustable bench supply,1,pc,HOLD,Shared with R07 only after independent supply review
+W18,Motion,Emergency stop station,1,pc,HOLD,Overlap R09. One contact alone does not establish a stop system
+W19,Motion,Adjustable support rig,1,set,HOLD,Overlap R12 and R13. Load support remains unverified
+W20,Motion,Digital PWM servo tester,0,pc,EXCLUDED,Conventional PWM tester excluded from TTL bus study
+W21,Supplies,Lead-free solder,1,m,HOLD,Workshop stock only
+W22,Supplies,No-clean flux,1,jar,HOLD,Check residue and material compatibility
+W23,Supplies,Heat-shrink tubing,1,pack,HOLD,Check shrink ratio and temperature
+W24,Supplies,Silicone wire,2,m,HOLD,Practice stock only. Final conductor sizing pending
+W25,Supplies,Connectors and terminals,10,set,HOLD,Practice samples only. Actual connector families unresolved
+W26,Supplies,Polyimide tape,1,roll,HOLD,Check temperature rating
+W27,Supplies,Cable ties,1,pack,HOLD,Check insulation damage and cable motion
+W28,Supplies,Isopropyl alcohol,1,bottle,HOLD,Verify coating compatibility
+W29,Protection,Eye protection,1,pair,HOLD,Match protection to task hazards
