@@ -5,43 +5,56 @@
   </picture>
 </h1>
 
-A miniature walking robot project exploring fixed soles, local voice and independent motion control. The repository includes a reproducible physics experiment, a desktop model of the motion interlock and a one-turn voice client.
+**gpTARS is an open-source project to build a miniature walking robot that speaks English and Indonesian offline.** The MK1 design has three fixed soles. Its two outer sections lift and swing to take a step. A separate motion controller keeps the voice assistant out of the control loop.
 
-![Simulated forward and reverse travel over three two-second cycles](docs/trace.svg)
+[**Engineering blueprint · 20 sheets**](blueprint/drawings/gpTARS-MK1-C03-Blueprint.pdf) · [Parts viewer](blueprint/drawings/gpTARS-Placement.html) · [Hardware list](blueprint/electrical/hardware.csv) · [Roadmap](docs/roadmap.md)
 
-**Current stage · simulation and software tests.** No physical walk has been verified. This repository contains no motor drivers, production firmware or fabrication-ready CAD. Do not send simulation traces to actuators.
+**Simulation and desktop testing only.** Physical walking and speech on the target Raspberry Pi 5 remain unverified. Fabrication is on hold while we resolve component fit and foot slip. There are no motor drivers, production firmware or fabrication-ready CAD in this repository. Never send simulation traces to actuators.
 
-## MK1 engineering blueprint
+## Run the walking simulation
 
-[**Open the 20-sheet PDF**](blueprint/drawings/gpTARS-MK1-C03-Blueprint.pdf) · [Design index and reproduction instructions](blueprint/README.md) · [Parts viewer](blueprint/drawings/gpTARS-Placement.html)
-
-The C03 design review maps all 66 component groups, including the camera below Console 03. It covers the [fixed-sole mechanism and passive gauge](blueprint/mechanical/README.md), [hardware and power interfaces](blueprint/electrical/README.md) and [local AI and control boundaries](blueprint/controls/README.md). Run `python3 -B blueprint/check.py` from a checkout to check the design records offline.
-
-**Fabrication remains on hold.** The battery layout has unresolved overlaps. All six long Glide trials exceeded the cumulative slip limit. The Glide study is separate from the original demonstration below.
-
-## Run it locally
-
-Use Python 3.10+, Make and a C++17 compiler on macOS or Linux. The simulation and tests use the standard libraries only. No accounts, model downloads or robot are required.
+On macOS or Linux, use Python 3.10+, Make and a C++17 compiler. After cloning, these checks run offline without a robot, model weights or extra Python packages.
 
 ```sh
 git clone https://github.com/hizrianraz/gpTARS.git
 cd gpTARS
 make test
 make demo
-make sweep
 ```
 
-| Command | Result |
+Open `build/trace.svg` to see how far the simulated robot travels in each direction. The demo runs 12 cases and saves the summary in `build/nominal.csv` and the time series in `build/data/`.
+
+![Simulated travel over three two-second cycles, about 38 mm forward and 38 mm in reverse](docs/trace.svg)
+
+## Explore the MK1 design
+
+The [C03 blueprint](blueprint/README.md) maps **66 component groups**. Download the [parts viewer](blueprint/drawings/gpTARS-Placement.html) using **Download raw file** and open it locally. Select **P36** to locate the proposed camera below Console 03 or **P52** to inspect the battery layout.
+
+| Area | What to look for |
 | --- | --- |
-| `make test` | Checks numerical behavior, contact traces, motion faults, timer wrap and mocked voice requests |
-| `make demo` | Runs 12 nominal cases and writes `build/trace.svg`, `build/nominal.csv` and time series in `build/data/` |
-| `make sweep` | Runs 720 simulations and writes `build/comparison.csv` and `build/trials.csv` |
+| [Mechanism and joint gauge](blueprint/mechanical/README.md) | Four drive positions, fixed soles, crank travel and the [unpowered joint gauge](blueprint/analysis/joint.scad) |
+| [Power and electronics](blueprint/electrical/README.md) | Separate compute and drive power, [controller signals](blueprint/electrical/controller-io.csv) and the [open verification checks](blueprint/electrical/verification.csv) |
+| [Motion control](motion/interlock.hpp) | A desktop model of physical arming, step requests and latched faults. The [fault tests](tests/faults.cpp) exercise 1,280 combinations and timer wrap. |
+| [Local voice and Console 03](blueprint/controls/README.md) | Receive-only status, microphone mute, interruption handling and the six display states |
 
-For a quick sensitivity check after building the solver, run `python3 simulation/run.py --profile micro --sweep`. A focused run replaces the corresponding output tables. All generated results live in `build/`.
+The first prototype will use tethered power. In the proposed battery layout, the pack overlaps both the right contact switch and the management board. The [interface register](blueprint/mechanical/interfaces.csv) lists all 83 pairs under review.
 
-## What changes when the step gets bigger?
+## Try the voice client
 
-For three cycles at 1.60646 kg and a two-second period, the nominal short step travels **38.06 mm** forward with **3.83°** peak tilt. The larger step travels 115.49 mm in the nominal run but is much more sensitive to small changes in the model.
+The [one-turn client](ai/README.md) includes a mock test you can run with `python3 ai/test_voice.py`. To try these examples, first start a compatible local inference server at `http://127.0.0.1:8081/v1/chat/completions` with the model alias `gptars`.
+
+```sh
+python3 ai/voice.py --text "How does a fixed sole work?"
+python3 ai/voice.py --language id --text "Mengapa robot ini punya tiga kaki?"
+```
+
+**Development update.** A separate offline prototype passed 22 synthetic scenarios across all six Console 03 states, including interruptions, mute and stale status. It uses typed input and simulated audio timing and is outside this checkout. The next voice milestone is a 30-minute offline benchmark on a cooled 16 GB Pi 5.
+
+## What the simulations show
+
+### Original step comparison
+
+The [simulation runner](simulation/run.py) compares six step profiles in the [physics solver](simulation/dynamics.cpp). In three two-second cycles at a modeled mass of 1.60646 kg, `micro` traveled **38.06 mm** forward with **3.83°** peak tilt. The larger `hero` step traveled **115.49 mm** in the nominal run but passed fewer cases when conditions varied.
 
 | Profile | Swing | Lift | Forward passes | Reverse passes |
 | --- | ---: | ---: | ---: | ---: |
@@ -52,20 +65,28 @@ For three cycles at 1.60646 kg and a two-second period, the nominal short step t
 | high_lift | 3.5° | 7 mm | 31/60 | 42/60 |
 | hero | 10.5° | 5 mm | 13/60 | 11/60 |
 
-Each row uses the same 60 synthetic conditions in both directions. These counts describe a numerical screen. They cannot predict reliability on a real floor. The larger profile aborted in six forward and fifteen reverse runs.
+Across the same [60 conditions](simulation/conditions.csv) in each direction, **483 of 720** runs met the [original criteria](docs/simulation.md). All 21 aborts involved `hero` (six forward and fifteen reverse). They count as failures. These numbers describe the model only.
 
-[Model and criteria](docs/simulation.md) · [Reference results](docs/comparison.csv) · [Input conditions](simulation/conditions.csv)
+### Glide and longer walks
 
-## Explore the code
+The later [Glide study](blueprint/controls/glide.csv) checks cable clearance and cumulative foot slip. In three cycles, the nominal forward run covered **27.88 mm** with **0.250 mm** of slip. All six 20-cycle runs exceeded the **1 mm** limit. A run can finish close to its target while the soles slip a little on every step.
 
-- [Physics](simulation/dynamics.cpp) integrates body motion, compliant ground contact, friction and torque-limited drives. [The Python runner](simulation/run.py) defines the experiment.
-- [Motion interlock](motion/interlock.hpp) models operator inputs and fault handling on a desktop. [Fault tests](tests/faults.cpp) exercise 1,280 input combinations and unsigned timer wrap.
-- [Local voice](ai/README.md) supports English and Indonesian through a separate loopback inference service. It has no motion interface.
-- [Bench log](hardware/bench-log.csv) is an empty measurement template. The [build roadmap](docs/roadmap.md) describes the evidence still needed.
+## Reproduce the checks
+
+The first two commands use the quick-start tools. The last two use Node.js 22.
+
+| Command | Result |
+| --- | --- |
+| `make sweep` | Runs 720 cases and writes `build/comparison.csv` and `build/trials.csv`. Compare with the [reference table](docs/comparison.csv). |
+| `python3 -B blueprint/check.py` | Checks component placements, hardware references, linkage geometry, control timing and saved results. |
+| `node blueprint/analysis/scenarios.cjs` | Reruns 34 Glide scenarios, including drive loss. |
+| `node blueprint/analysis/support.cjs` | Trains and evaluates a read-only support estimator on simulated motion. It has no control output. |
+
+For a shorter sweep after `make demo`, run `python3 simulation/run.py --profile micro --sweep`. A focused run replaces the corresponding tables in `build/`.
 
 ## Contribute
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). A useful starting point is to reproduce the reference sweep with another compiler and report changes near the screen boundaries.
+Start with the [contribution guide](CONTRIBUTING.md). Useful next steps include reproducing the sweep with a different compiler and testing how asymmetric loads affect slip. Use the [bench log](hardware/bench-log.csv) for physical measurements and keep simulated results separate.
 
 ## License and credits
 
