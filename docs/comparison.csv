@@ -1,0 +1,13 @@
+profile,direction,swing_deg,lift_mm,trials,passes,aborts
+micro,walk,3.5,3,60,60,0
+micro,reverse,3.5,3,60,60,0
+tiny,walk,4,3,60,58,0
+tiny,reverse,4,3,60,59,0
+mid,walk,4.5,3,60,28,0
+mid,reverse,4.5,3,60,34,0
+calm,walk,3.5,5,60,37,0
+calm,reverse,3.5,5,60,50,0
+high_lift,walk,3.5,7,60,31,0
+high_lift,reverse,3.5,7,60,42,0
+hero,walk,10.5,5,60,13,6
+hero,reverse,10.5,5,60,11,15
