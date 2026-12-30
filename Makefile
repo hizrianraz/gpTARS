@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 PYTHON ?= python3
 FLAGS = $(CXXFLAGS) -std=c++17 -UNDEBUG
 
-.PHONY: demo test sweep clean
+.PHONY: demo test sweep clean chat session
 demo: build/solver
 	$(PYTHON) simulation/run.py
 	$(PYTHON) simulation/plot.py
@@ -17,7 +17,13 @@ build/solver: simulation/dynamics.cpp | build
 build/%: tests/%.cpp motion/interlock.hpp | build
 	$(CXX) $(FLAGS) -Imotion $< -o $@
 
-test: build/solver build/test build/faults
+session:
+	$(PYTHON) -B -m gptars
+
+chat:
+	$(PYTHON) -B -m gptars --chat
+
+test: build/solver build/test build/faults build/observer
 	./build/test
 	./build/faults
 	$(PYTHON) ai/test_voice.py

@@ -39,7 +39,22 @@ The [C03 blueprint](blueprint/README.md) maps **66 component groups**. Download 
 
 The first prototype will use tethered power. In the proposed battery layout, the pack overlaps both the right contact switch and the management board. The [interface register](blueprint/mechanical/interfaces.csv) lists all 83 pairs under review.
 
-## Try the voice client
+## Try the offline guide
+
+Run `make chat` to ask about the MK1 in English or Indonesian. Begin each line with `en` or `id`. Try a follow-up in a different language, then clear the topic with the last line. Press Ctrl-D to exit.
+
+```text
+en memory on
+id Berapa resolusi layar?
+en Tell me more
+id Lupakan
+```
+
+The [guide](ai/README.md) answers from project notes. Memory starts off and can hold one topic per session. The microphone and camera stay off.
+
+Run `make session` to replay all six Console 03 states with synthetic audio, interruptions, mute, controller faults and stale telemetry. Use `python3 -B -m gptars --trace` to inspect the display snapshots. The [session](gptars/session.py) only receives controller status and checks permission before each simulated output block.
+
+## Try the one-turn voice client
 
 The [one-turn client](ai/README.md) includes a mock test you can run with `python3 ai/test_voice.py`. To try these examples, first start a compatible local inference server at `http://127.0.0.1:8081/v1/chat/completions` with the model alias `gptars`.
 
@@ -48,7 +63,7 @@ python3 ai/voice.py --text "How does a fixed sole work?"
 python3 ai/voice.py --language id --text "Mengapa robot ini punya tiga kaki?"
 ```
 
-**Development update.** A separate offline prototype passed 22 synthetic scenarios across all six Console 03 states, including interruptions, mute and stale status. It uses typed input and simulated audio timing and is outside this checkout. The next voice milestone is a 30-minute offline benchmark on a cooled 16 GB Pi 5.
+**Development update.** A separate offline prototype outside this checkout passed 22 synthetic scenarios across all six Console 03 states. The next voice milestone is a 30-minute offline benchmark on a cooled 16 GB Pi 5. The [model comparison tool](docs/model-review.md) can compare two scored runs by language.
 
 ## What the simulations show
 

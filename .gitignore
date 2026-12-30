@@ -12,3 +12,25 @@ __pycache__/
 *.onnx
 *.pem
 *.key
+
+# Local evaluation, voice data and model artifacts
+private/
+datasets/
+checkpoints/
+adapters/
+recordings/
+models/
+evidence/
+traces/
+*.jsonl
+*.ndjson
+*.pcm
+*.flac
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.onnx.data
+*.tflite
+*.npz
+*.zip
