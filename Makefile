@@ -3,7 +3,7 @@ CXXFLAGS ?= -O3 -Wall -Wextra -pedantic
 PYTHON ?= python3
 FLAGS = $(CXXFLAGS) -std=c++17 -UNDEBUG
 
-.PHONY: demo test sweep clean chat session
+.PHONY: demo test sweep clean chat session soak
 demo: build/solver
 	$(PYTHON) simulation/run.py
 	$(PYTHON) simulation/plot.py
@@ -23,7 +23,10 @@ session:
 chat:
 	$(PYTHON) -B -m gptars --chat
 
-test: build/solver build/test build/faults build/observer
+soak:
+	$(PYTHON) -B -m unittest discover -s tests -p soak.py -v
+
+test: build/solver build/test build/faults build/observer soak
 	./build/test
 	./build/faults
 	$(PYTHON) ai/test_voice.py

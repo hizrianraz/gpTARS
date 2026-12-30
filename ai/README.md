@@ -21,6 +21,12 @@ The [session](../gptars/session.py) has a single owner. Keep advancing its monot
 
 The [observer test](../tests/test_observer.py) compares every tick of a synthetic C++ interlock run with and without the host processing its output. The observer has no return channel. This test does not measure physical timing.
 
+## Repeat the longer checks
+
+Run `make soak` to repeat the [four stress tests](../tests/soak.py) included in `make test`. Two runs each advance 30 minutes of virtual time through 60 alternating English and Indonesian cues. The first checks steady playback. The second rotates mute, controller faults, missing packets, interruptions and worker loss across both languages. It expects 50 cancellations, 10 replacement turns and no stale output. Every idle audio frame still passes through the gate.
+
+The remaining checks exercise 20,000 packets with repeatable fragmentation and every pair of topic IDs against a mock service. No performance estimates or model scores come from these tests.
+
 ## Optional topic selection
 
 `python3 -B -m gptars --chat --local-selector` explicitly enables a tie-breaker on `127.0.0.1:8081`. It requires a trusted local chat completions service with model alias `gptars` and grammar support. Only ambiguous matches with two to four topics qualify. The request carries public topic IDs, labels and matched vocabulary. Those terms can reveal interests, so keep the endpoint local and disable server logging. The full question, history and telemetry stay out of the request.
