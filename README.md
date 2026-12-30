@@ -1,4 +1,9 @@
-# gpTARS
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/gptars-porcelain.png">
+    <img src="docs/gptars-blue.png" width="256" alt="gpTARS">
+  </picture>
+</h1>
 
 A miniature walking robot project exploring fixed soles, local voice and independent motion control. This first release contains a reproducible physics experiment, a desktop model of the motion interlock and a one-turn voice client.
 
